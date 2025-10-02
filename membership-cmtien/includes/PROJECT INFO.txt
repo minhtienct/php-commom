@@ -1,0 +1,7 @@
+Project name: Membership Management System in PHP
+Database name: membership-cmtien
+PHP Version: 7**
+Login info detail: 
+    User name: cmtien@gmail.com
+    Password: cmtien
+    
