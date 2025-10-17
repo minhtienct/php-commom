@@ -1,5 +1,7 @@
 <?php
+    // Import file kết nối database
     require_once("DBConnection.php");
+    // Import file chứa các hàm get data từ database
     include("function.php");
     session_start();
 ?>
@@ -24,21 +26,106 @@
     <body>
         <!-- PHP code -->
         <?php
-            $fullname = $username = $email = $phone = $password = $repassword = $gender = "";
+            $fullname = $username = $email = $phone = $password = $repassword = $gender = $city = $dept = $type = "";
             $fullnameErr = $usernameErr = $emailErr = $phoneErr = $passwordErr = $repasswordErr = $genderErr = "";
             global $validate;
 
+            // Xử lý khi user nhấn nút Submit
             if (isset($_POST['submit'])) {
+                // Check t/h có/không nhập fullname
                 if (empty($_POST['fullname'])) {
                     $fullnameErr = "Plaese enter fullname.";
                     $validate = false;
                 } else {
-                    $fullname = mysqli_escape_string($conn, $$_POST['fullname']);
+                    $fullname = mysqli_real_escape_string($conn, $_POST['fullname']);
                     $validate = true;
+                }
+
+                // Check t/h có/không nhập username
+                if (empty($_POST['username'])) {
+                    $usernameErr = "Please enter username.";
+                    $validate = false;
+                } else {
+                    $username = mysqli_real_escape_string($conn, $_POST['username']);
+                    $validate = true;
+                }
+
+                // Check t/h có/không nhập email
+                if (empty($_POST['email'])) {
+                    $emailErr = "Please enter email.";
+                    $validate = false;
+                } else {
+                    $email = mysqli_real_escape_string($conn, $_POST['email']);
+                    $validate = true;
+                    // Check có đúng format email?
+                    if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+                        $emailErr = "Please enter valid email.";
+                        $validate = false;
+                    }
+                }
+
+                // Check t/h có/không nhập phone number
+                if (empty($_POST['phone'])) {
+                    $phoneErr = "Please enter phone number.";
+                    $validate = false;
+                } else {
+                    $phone = mysqli_real_escape_string($conn, $_POST['phone']);
+                    $validate = true;
+                    // Check format phone number
+                    if (strlen($phone) > 10 || strlen($phone) < 10 || !preg_match("/[0-9]/", $phone)) {
+                        $phoneErr = "Please enter valid phone no.";
+                        $validate = false;
+                    }
+                }
+                
+                // Check t/h có/không nhập password
+                if (empty($_POST['password'])) {
+                    $passwordErr = "Please enter password.";
+                    $validate = false;
+                } else {
+                    $password = mysqli_real_escape_string($conn, $_POST['password']);
+                    $validate = true;
+                }
+
+                // Check t/h có/không nhập confirm password
+                if (empty($_POST['repassword'])) {
+                    $repasswordErr = "Please enter re-password.";
+                    $validate = false;
+                } else {
+                    $repassword = mysqli_real_escape_string($conn, $_POST['repassword']);
+                    $validate = true;
+                    // Check value off password and re-password
+                    if ($password !== $repassword) {
+                        $repasswordErr = "Password and confirm password don't match.";
+                        $validate = false;
+                    }
+                }
+
+                // Check t/h có/không chọn gender
+                if (empty($_POST['gender'])) {
+                    $genderErr = "Please choice gender.";
+                    $validate = false;
+                } else {
+                    $gender = mysqli_real_escape_string($conn, $_POST['gender']);
+                    $validate = true;
+                }
+
+                // Get value city
+                $city = $_POST['city'];
+                // Get value department
+                $dept = $_POST['department'];
+                // Set default value off type
+                $type = "employee";
+
+                // T/h no errorr call function đăng ký thông tin user từ file funtion.php
+                if ($validate) {
+                    signup($fullname, $username, $email, $phone, $password, $repassword, $gender, $city, $dept, $type, $conn);
                 }
             }
 
+            // Bậc chế độ hiển thị lỗi
             ini_set('display_errors', true);
+            // Output tất cả các lỗi liên quan khi chạy chức năng (nếu phát sinh lỗi)
             error_reporting(E_ALL);
         ?>
 
@@ -46,7 +133,7 @@
         <nav class="navbar header-nav">
             <div class="container-fluid">
                 <a class="navbar-brand" href="index.php">Cmtien Online Leave Application</a>
-                <a id="register" href="signup.php">Sign Up</a>
+                <a id="register" href="index.php">Home</a>
             </div>
         </nav>
         <!-- End header -->
@@ -56,7 +143,10 @@
 
         <!-- Start form register -->
         <div class="container">
-            <form method="$_POST" autocomplete="off">
+            <!-- Frame display error -->
+            <div class="alert alert-danger" id="err" role="alert"></div>
+
+            <form method="POST" autocomplete="off">
                 <!-- Full name -->
                 <div class="form-floating mb-3">
                     <input type="text" class="form-control" name="fullname" id="fullname" value="<?php echo $fullname; ?>" placeholder="Enter your fullname" required>
@@ -98,6 +188,7 @@
                 <input type="radio" id="gender" name="gender" <?php if(isset($gender) && $gender == "Male") echo "Checked"; ?> value="Male">Male
                 <input type="radio" id="gender" name="gender" <?php if(isset($gender) && $gender == "Female") echo "Checked"; ?> value="Female">Female
                 <input type="radio" id="gender" name="gender" <?php if(isset($gender) && $gender == "Prefer Not to say") echo "Checked"; ?> value="Prefer Not to say">Prefer Not to say
+                <br>
                 <span class="error"><?php echo $genderErr; ?></span>
                 
                 <!-- City and Department design -->
@@ -125,7 +216,7 @@
                     <!-- Department -->
                     <div class="col-3">
                         <label for="department">Department: </label>
-                        <select itemid="department" name="department">
+                        <select id="department" name="department">
                             <option>Engineering</option>
                             <option>Development</option>
                             <option>IT Support</option>
@@ -138,7 +229,7 @@
                     </div>
                 </div>
                 <!-- Button login -->
-                <input type="submit" name="submit" value="submit" class="btn btn-success">
+                <input type="submit" name="submit" value="Submit" class="btn btn-success">
             </form>
         </div>
         <!-- Start form register -->
