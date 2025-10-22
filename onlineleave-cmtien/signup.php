@@ -29,85 +29,106 @@
             $fullname = $username = $email = $phone = $password = $repassword = $gender = $city = $dept = $type = "";
             $fullnameErr = $usernameErr = $emailErr = $phoneErr = $passwordErr = $repasswordErr = $genderErr = "";
             global $validate;
+            $fullnameFlg = $usernameFlg = $emailFlg = $phoneFlg = $passwordFlg = $repasswordFlg = $genderFlg = false; 
 
             // Xử lý khi user nhấn nút Submit
             if (isset($_POST['submit'])) {
                 // Check t/h có/không nhập fullname
                 if (empty($_POST['fullname'])) {
-                    $fullnameErr = "Plaese enter fullname.";
-                    $validate = false;
+                    $fullnameErr = "Please enter fullname.";
+                    //$validate = false;
+                    $fullnameFlg = false;
                 } else {
                     $fullname = mysqli_real_escape_string($conn, $_POST['fullname']);
-                    $validate = true;
+                    // $validate = true;
+                    $fullnameFlg = true;
                 }
 
                 // Check t/h có/không nhập username
                 if (empty($_POST['username'])) {
                     $usernameErr = "Please enter username.";
-                    $validate = false;
+                    //$validate = false;
+                    $usernameFlg = false;                    
                 } else {
                     $username = mysqli_real_escape_string($conn, $_POST['username']);
-                    $validate = true;
+                    //$validate = true;
+                    $usernameFlg = true;
                 }
 
                 // Check t/h có/không nhập email
                 if (empty($_POST['email'])) {
                     $emailErr = "Please enter email.";
-                    $validate = false;
+                    //$validate = false;
+                    $emailFlg = false;
                 } else {
                     $email = mysqli_real_escape_string($conn, $_POST['email']);
-                    $validate = true;
+                    //$validate = true;
+                    $emailFlg = true;
+                    
                     // Check có đúng format email?
                     if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
                         $emailErr = "Please enter valid email.";
-                        $validate = false;
+                        //$validate = false;
+                        $emailFlg = false;
                     }
                 }
 
                 // Check t/h có/không nhập phone number
                 if (empty($_POST['phone'])) {
                     $phoneErr = "Please enter phone number.";
-                    $validate = false;
+                    //$validate = false;
+                    $phoneFlg = false;
                 } else {
                     $phone = mysqli_real_escape_string($conn, $_POST['phone']);
-                    $validate = true;
+                    //$validate = true;
+                    $phoneFlg = true;
+
                     // Check format phone number
                     if (strlen($phone) > 10 || strlen($phone) < 10 || !preg_match("/[0-9]/", $phone)) {
                         $phoneErr = "Please enter valid phone no.";
-                        $validate = false;
+                        //$validate = false;
+                        $phoneFlg = false;
                     }
                 }
                 
                 // Check t/h có/không nhập password
                 if (empty($_POST['password'])) {
                     $passwordErr = "Please enter password.";
-                    $validate = false;
+                    //$validate = false;
+                    $passwordFlg = false;
                 } else {
                     $password = mysqli_real_escape_string($conn, $_POST['password']);
-                    $validate = true;
+                    //$validate = true;
+                    $passwordFlg = true;
                 }
 
                 // Check t/h có/không nhập confirm password
                 if (empty($_POST['repassword'])) {
                     $repasswordErr = "Please enter re-password.";
-                    $validate = false;
+                    //$validate = false;
+                    $repasswordFlg = false;
                 } else {
                     $repassword = mysqli_real_escape_string($conn, $_POST['repassword']);
-                    $validate = true;
+                    //$validate = true;
+                    $repasswordFlg = true;
+
                     // Check value off password and re-password
                     if ($password !== $repassword) {
                         $repasswordErr = "Password and confirm password don't match.";
-                        $validate = false;
+                        //$validate = false;
+                        $repasswordFlg = false;
                     }
                 }
 
                 // Check t/h có/không chọn gender
                 if (empty($_POST['gender'])) {
                     $genderErr = "Please choice gender.";
-                    $validate = false;
+                    //$validate = false;
+                    $genderFlg = false;
                 } else {
                     $gender = mysqli_real_escape_string($conn, $_POST['gender']);
-                    $validate = true;
+                    //$validate = true;
+                    $genderFlg = true;
                 }
 
                 // Get value city
@@ -118,7 +139,7 @@
                 $type = "employee";
 
                 // T/h no errorr call function đăng ký thông tin user từ file funtion.php
-                if ($validate) {
+                if ($fullnameFlg && $usernameFlg && $emailFlg && $phoneFlg && $passwordFlg && $repasswordFlg && $genderFlg) {
                     signup($fullname, $username, $email, $phone, $password, $repassword, $gender, $city, $dept, $type, $conn);
                 }
             }
