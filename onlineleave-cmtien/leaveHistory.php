@@ -5,7 +5,7 @@
     // T/h không tồn tại SESSION USER redirect về index/login page
     if (!isset($_SESSION['sess_user'])) {
         header("Location: index.php");
-    }
+    } else {
 ?>  
 
 
@@ -28,7 +28,7 @@
         <!-- Start header -->
         <nav class="navbar header-nav">
             <div class="container-fluid">
-                <a class="navbar-brand" href="#">Cmtien Online Leave Application</a>
+                <a class="navbar-brand" href="admin.php">Cmtien Online Leave Application</a>
                 <ul class="nav justify-content-end">
                     <li class="nav-item">
                         <a class="nav-link" href="listEmployee.php" style="color: white;">
@@ -49,7 +49,7 @@
         </nav>
         <!-- End header -->
 
-        <h1>ADMIN PANEL - VIEW LEAVE HISTORY</h1>
+        <h1>ADMIN - VIEW LEAVE HISTORY PANEL</h1>
 
         <div class="mycontainer">
             <div class="table-reponsive">
@@ -110,3 +110,9 @@
         <!-- End footer -->
     </body>
 </html>
+
+<?php
+}
+    ini_set('display_errors', true);
+    error_reporting(E_ALL);
+?>

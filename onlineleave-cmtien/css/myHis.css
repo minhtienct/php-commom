@@ -1,0 +1,37 @@
+form {
+    padding: 10px;
+}
+
+input, textarea {
+    margin: 5px;
+    font-size: 1.1em !important;
+    outline: none;
+}
+
+label {
+    margin-top: 2em;
+    font-size: 1.1em !important;
+}
+
+label.form-check-label {
+    margin-top: 0px;
+}
+
+table {
+    width: 90% !important;
+    margin: 1.5rem auto !important;
+    font-size: 1.1em !important;
+}
+
+.error{
+    color: #FF0000;
+}
+
+#err {
+    display: none;
+    padding: 1.5em;
+    padding-left: 4em;
+    font-size: 1.2em;
+    font-weight: bold;
+    margin-top: 1em;
+}

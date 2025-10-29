@@ -50,7 +50,7 @@
         </nav>
         <!-- End header -->
 
-        <h1>Admin - VIEW LIST EMPLOYEES </h1>
+        <h1>ADMIN - VIEW LIST EMPLOYEES PANEL</h1>
 
         <!-- Start table on leave application from database -->
         <div class="mycontainer">
@@ -77,7 +77,7 @@
                                     $fromDate = new DateTime($row['fromdate']);
                                     $toDate = new DateTime($row['todate']);
                                     // Tính số ngày nghỉ khi user request
-                                    $soNgay = $fromDate -> diff($toDate);
+                                    $soNgay = date_diff($fromDate, $toDate); //$fromDate -> diff($toDate);
 
                                     echo "
                                         <tr>
@@ -91,7 +91,7 @@
                                                 <a href=\"updateStatusAccept.php?eid={$row['eid']}&descr={$row['descr']}\">
                                                     <button class='btn-success btn-sm'>Accept</button>
                                                 </a>
-                                                <a href='updateStatusReject.php?eid={$row['eid']}&descr={$row['descr']}'>
+                                                <a href=\"updateStatusReject.php?eid={$row['eid']}&descr={$row['descr']}\">
                                                     <button class='btn-danger btn-sm'>Reject</button>
                                                 </a>
                                             </td>
