@@ -8,5 +8,5 @@
     }
 
     // Close connection
-    $conn->close();
+    //$conn->close();
 ?>

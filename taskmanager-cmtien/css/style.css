@@ -1,0 +1,55 @@
+h1 {
+    color: #a00000;
+    text-align: center;
+    padding: 15px;
+}
+
+.wrapper {
+    width: 70%;
+    margin: 0 auto;
+    padding: 2%;
+}
+
+.newtask {
+    width: 50%;
+    margin: 0 auto;
+    padding: 2%;
+}
+
+.add-task {
+    padding-top: 5px;
+    padding-bottom: 5px;
+    border-radius: 5px;
+}
+
+.updatetask {
+    width: 50%;
+    margin: 0 auto;
+    padding: 2%;
+}
+
+.update-task {
+    padding-top: 5px;
+    padding-bottom: 5px;
+    border-radius: 5px;
+}
+
+.error{
+    color: #FF0000;
+}
+
+.footer {
+    position: sticky;
+    width: 100%;
+    text-align: center;
+    padding: 5px;
+    bottom: 0px;
+    background-color: #404040 !important;
+    color: white;
+}
+
+.footer > div > p {
+    text-align: center;
+    padding: 0px;
+}
+

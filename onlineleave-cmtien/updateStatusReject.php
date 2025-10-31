@@ -14,12 +14,12 @@
         if ($insertStatus) {
             echo "Data status saved!";
             header("Location: admin.php");
-            var_dump("LOIX");
-            exit;
+            //var_dump("LOIX");
+            //exit;
         } else {
             echo "Query Error : " . "UPDATE leaves SET status='Rejected' WHERE eid='".$eid."'" . "<br>" . mysqli_error($conn);
-            var_dump("ELSEAA");
-            exit;
+            //var_dump("ELSEAA");
+            //exit;
         }
     }
 
