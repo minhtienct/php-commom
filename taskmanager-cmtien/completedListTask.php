@@ -34,22 +34,22 @@
         <nav>
             <div class="nav nav-tab" id="nav-tab" role="tablist">
                 <ul class="nav nav-tabs">
-                    <li class="nav-item">
+                    <li class="nav-item hover-tab">
                         <a class="nav-link" href="index.php">Home</a>
                     </li>
-                    <li class="nav-item">
+                    <li class="nav-item hover-tab">
                         <a class="nav-link" href="todoListTask.php?list_id=1">To Do</a>
                     </li>
-                    <li class="nav-item">
+                    <li class="nav-item hover-tab">
                         <a class="nav-link" href="inProgressListTask.php?list_id=2">In Progress</a>
                     </li>
-                    <li class="nav-item">
+                    <li class="nav-item hover-tab">
                         <a class="nav-link active" href="completedListTask.php?list_id=3">Completed</a>
                     </li>
-                    <li class="nav-item">
+                    <li class="nav-item hover-tab">
                         <a class="nav-link" href="submittedListTask.php?list_id=9">Submitted</a>
                     </li>
-                    <li class="nav-item">
+                    <li class="nav-item hover-tab">
                         <a class="nav-link" href="manageTypeTask.php">Manage Lists</a>
                     </li>
                 </ul>
