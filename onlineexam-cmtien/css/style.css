@@ -18,6 +18,18 @@
   padding-bottom: 8px !important;
 }
 
+.subject-for {
+  text-align: center !important;
+  font-weight: bold;
+  color: red;
+}
+
+.content-feedback {
+  padding: 10px;
+  text-align: left;
+  background-color: #F2F2F2;
+}
+
 .ulogged {
   color: #FFD154 !important;
   font-size: 1.0rem;

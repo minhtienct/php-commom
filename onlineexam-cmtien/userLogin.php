@@ -14,7 +14,7 @@
         if ($adminData != 0) {
             session_start();
             $_SESSION['emailUser'] = $email;
-            header("Location: userAccount.php");
+            header("Location: userDashboard.php");
         } else {
             echo "
                 <script>

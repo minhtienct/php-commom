@@ -31,19 +31,19 @@
             <div class="nav nav-tab" id="nav-tab" role="tablist">
                 <ul class="nav nav-tabs">
                     <li class="nav-item hover-tab">
-                        <a class="nav-link" href="adminDashboard.php">Home</a>
+                        <a class="nav-link" href="adminDashboard.php"><i class="fa fa-home fa-fw"></i>&nbsp;Home</a>
                     </li>
                     <li class="nav-item hover-tab">
-                            <a class="nav-link active" href="usersList.php">Users</a>
+                            <a class="nav-link active" href="usersList.php"><i class="fa fa-user"></i>&nbsp;Users</a>
                     </li>
                     <li class="nav-item hover-tab">
-                        <a class="nav-link" href="userRankings.php">User Rankings</a>
+                        <a class="nav-link" href="userRankings.php"><i class="fa fa-star"></i>&nbsp;User Rankings</a>
                     </li>
                     <li class="nav-item hover-tab">
-                        <a class="nav-link" href="feedbackList.php">Feedbacks</a>
+                        <a class="nav-link" href="feedbackList.php"><i class="fa fa-comments-o"></i>&nbsp;Feedbacks</a>
                     </li>
                     <li class="nav-item hover-tab">
-                        <a class="nav-link" href="addExam.php">Add Exams</a>
+                        <a class="nav-link" href="addExam.php"><i class="fa fa-graduation-cap"></i>&nbsp;Add Exams</a>
                     </li>
                 </ul>
             </div>
